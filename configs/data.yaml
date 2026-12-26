@@ -1,0 +1,20 @@
+sources:
+  - source_id: openassistant_oasst1
+
+    source_type: huggingface
+
+    repo_id: OpenAssistant/oasst1
+
+    split: train
+
+    license: apache-2.0
+
+    languages:
+      - en
+      - vi
+
+    description: >
+      Multilingual human-generated assistant
+      conversation dataset.
+
+    enabled: true
