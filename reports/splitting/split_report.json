@@ -1,0 +1,69 @@
+{
+  "pipeline": "sft_dataset_split",
+  "created_at": "2026-12-29T14:41:41.051934+00:00",
+  "source_file": "data/gold/openassistant_oasst1/sft_samples.parquet",
+  "random_seed": 42,
+  "strategy": {
+    "method": "language_stratified_group_split",
+    "group_column": "conversation_id",
+    "stratify_column": "target_lang",
+    "target_ratios": {
+      "train": 0.8,
+      "validation": 0.1,
+      "test": 0.1
+    }
+  },
+  "input": {
+    "total_samples": 24136,
+    "eligible_samples": 23933,
+    "unique_conversations": 3513
+  },
+  "splits": {
+    "train": {
+      "samples": 19226,
+      "conversations": 2809,
+      "language_samples": {
+        "en": 19116,
+        "vi": 110
+      },
+      "language_conversations": {
+        "en": 2780,
+        "vi": 29
+      }
+    },
+    "validation": {
+      "samples": 2355,
+      "conversations": 352,
+      "language_samples": {
+        "en": 2343,
+        "vi": 12
+      },
+      "language_conversations": {
+        "en": 348,
+        "vi": 4
+      }
+    },
+    "test": {
+      "samples": 2352,
+      "conversations": 352,
+      "language_samples": {
+        "en": 2341,
+        "vi": 11
+      },
+      "language_conversations": {
+        "en": 348,
+        "vi": 4
+      }
+    }
+  },
+  "integrity": {
+    "conversation_overlap": false,
+    "sample_overlap": false,
+    "all_eligible_samples_assigned": true
+  },
+  "outputs": {
+    "train": "data/splits/openassistant_oasst1/train.parquet",
+    "validation": "data/splits/openassistant_oasst1/validation.parquet",
+    "test": "data/splits/openassistant_oasst1/test.parquet"
+  }
+}
