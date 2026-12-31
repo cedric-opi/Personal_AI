@@ -1,0 +1,47 @@
+{
+  "pipeline": "silver_to_conversation_gold",
+  "created_at": "2026-12-27T14:36:25.391074+00:00",
+  "input": {
+    "source_file": "data/silver/openassistant_oasst1/train.parquet",
+    "total_messages": 39325
+  },
+  "graph": {
+    "total_nodes": 39325,
+    "total_edges": 35633,
+    "actual_roots": 3513,
+    "orphan_roots": 179,
+    "missing_parent_references": 179,
+    "cycle_members": 0,
+    "unreachable_nodes": 0,
+    "reconstructed_nodes": 39325
+  },
+  "conversations": {
+    "total": 3692,
+    "complete": 3513,
+    "partial": 179,
+    "total_paths": 20325
+  },
+  "messages": {
+    "role_distribution": {
+      "prompter": 15189,
+      "assistant": 24136
+    }
+  },
+  "sft": {
+    "total_assistant_samples": 24136,
+    "training_eligible_samples": 23933,
+    "excluded_samples": 203,
+    "eligible_language_distribution": {
+      "en": 23800,
+      "vi": 133
+    }
+  },
+  "outputs": {
+    "nodes": "data/gold/openassistant_oasst1/conversation_nodes.parquet",
+    "edges": "data/gold/openassistant_oasst1/conversation_edges.parquet",
+    "conversations": "data/gold/openassistant_oasst1/conversations.parquet",
+    "paths": "data/gold/openassistant_oasst1/conversation_paths.parquet",
+    "sft": "data/gold/openassistant_oasst1/sft_samples.parquet",
+    "unreachable": "data/gold/openassistant_oasst1/unreachable_nodes.parquet"
+  }
+}

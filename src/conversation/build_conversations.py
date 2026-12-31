@@ -79,12 +79,11 @@ def load_silver():
     return df
 
 
+
 def detect_cycles(parent_map, message_ids):
     """
-    Detect cycles in a graph where each node has at most
-    one parent.
-
-    Returns the IDs that belong to actual cycles.
+    Detect actual cycles in a graph where each node
+    has at most one parent.
     """
 
     completed = set()
@@ -111,14 +110,20 @@ def detect_cycles(parent_map, message_ids):
 
             parent_id = parent_map[current_id]
 
+            # Reaching a root or missing parent terminates
+            # this traversal. It is NOT a cycle.
             if parent_id not in message_ids:
+                current_id = None
                 break
 
             current_id = parent_id
 
-        # The current node already exists in this path:
-        # a cycle has been found.
-        if current_id in path_positions:
+        # A cycle exists only if traversal reaches a node
+        # already visited in the current path.
+        if (
+            current_id is not None
+            and current_id in path_positions
+        ):
 
             cycle_start = path_positions[current_id]
 
@@ -129,6 +134,7 @@ def detect_cycles(parent_map, message_ids):
         completed.update(current_path)
 
     return cycle_nodes
+
 
 
 def reconstruct(df):
